@@ -12,7 +12,7 @@ return {
         end,
     },
 
-    -- Colorscheme: Silentium
+    -- Colorscheme: Silentium, plus a light blue and a warm color
     {
         "silentium-theme/silentium.nvim",
         lazy = false,
@@ -24,11 +24,29 @@ return {
                 accent = silentium.accents.blue,
             })
 
-            -- Set colorscheme
-            vim.cmd.colorscheme("silentium")
+            -- Blue for functions and types, light blue for keywords, warm for strings and values
+            local blue, light_blue, warm = silentium.accents.blue, "#A9C4EB", "#F2C46D"
+            vim.api.nvim_create_autocmd("ColorScheme", {
+                pattern = "silentium",
+                callback = function()
+                    vim.api.nvim_set_hl(0, "Keyword", { fg = light_blue })
+                    vim.api.nvim_set_hl(0, "Statement", { fg = light_blue })
+                    vim.api.nvim_set_hl(0, "Function", { fg = blue })
+                    vim.api.nvim_set_hl(0, "@function.builtin", { fg = blue })
+                    vim.api.nvim_set_hl(0, "Type", { fg = blue })
+                    vim.api.nvim_set_hl(0, "@type.builtin", { fg = blue })
+                    vim.api.nvim_set_hl(0, "String", { fg = warm })
+                    vim.api.nvim_set_hl(0, "Constant", { fg = warm })
+                    vim.api.nvim_set_hl(0, "@constant.builtin", { fg = warm })
+                    -- Treesitter tags any capitalized name as a constant; keep those plain
+                    vim.api.nvim_set_hl(0, "@constant", { fg = silentium.colors.white })
+                    -- Fix indent-blankline highlight group
+                    vim.api.nvim_set_hl(0, "IblScope", { fg = silentium.colors.gray })
+                end,
+            })
 
-            -- Apply transparency after theme loads
-            vim.schedule(function()
+            -- Transparency for every colorscheme, so picker previews match the real look
+            vim.api.nvim_create_autocmd("ColorScheme", { callback = function() vim.schedule(function()
                 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
                 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
                 vim.api.nvim_set_hl(0, "NormalNC", { bg = "NONE" })
@@ -42,10 +60,10 @@ return {
                 vim.api.nvim_set_hl(0, "TelescopeBorder", { bg = "NONE" })
                 vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "NONE" })
                 vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = "NONE" })
+            end) end })
 
-                -- Fix indent-blankline highlight group
-                vim.api.nvim_set_hl(0, "IblScope", { fg = "#737373" })
-            end)
+            -- Set colorscheme
+            vim.cmd.colorscheme("silentium")
         end,
     },
 
@@ -212,10 +230,20 @@ return {
     -- WhichKey: available keybinds popup
     {
         "folke/which-key.nvim",
-        keys = { "<leader>", "<c-w>", '"', "'", "`", "c", "v", "g" },
-        cmd = "WhichKey",
+        -- Load right after startup: loading on <leader> swallowed the first press
+        event = "VeryLazy",
         config = function()
-            require("which-key").setup({})
+            local wk = require("which-key")
+            wk.setup({})
+            wk.add({
+                { "<leader>b", group = "buffers" },
+                { "<leader>f", group = "find" },
+                { "<leader>g", group = "git" },
+                { "<leader>l", group = "lsp" },
+                { "<leader>lw", group = "workspace folders" },
+                { "<leader>t", group = "terminal" },
+                { "<leader>u", group = "ui" },
+            })
         end,
     },
 

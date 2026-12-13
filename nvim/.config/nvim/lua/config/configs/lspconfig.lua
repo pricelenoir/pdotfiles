@@ -4,28 +4,28 @@ local map = vim.keymap.set
 -- export on_attach & capabilities
 M.on_attach = function(_, bufnr)
     local function opts(desc)
-        return { buffer = bufnr, desc = "LSP " .. desc }
+        return { buffer = bufnr, desc = desc }
     end
 
     map("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
     map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
     map("n", "K", function() vim.lsp.buf.hover({ border = "rounded" }) end, opts("Hover documentation"))
-    map("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
-    map("n", "gr", vim.lsp.buf.references, opts("Show references"))
-    map("n", "<leader>sh", function() vim.lsp.buf.signature_help({ border = "rounded" }) end, opts("Signature help"))
-    map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, opts("Add workspace folder"))
-    map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, opts("Remove workspace folder"))
+    -- References, implementation, rename, code action, type definition: nvim's built-in grr/gri/grn/gra/grt
 
-    map("n", "<leader>wl", function()
-        print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-    end, opts("List workspace folders"))
-
-    map("n", "<leader>D", vim.lsp.buf.type_definition, opts("Go to type definition"))
-    map("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename symbol"))
-    map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts("Code action"))
-    map("n", "<leader>f", function()
+    -- <leader>l: LSP
+    map("n", "<leader>lr", vim.lsp.buf.rename, opts("rename symbol"))
+    map({ "n", "v" }, "<leader>la", vim.lsp.buf.code_action, opts("code action"))
+    map("n", "<leader>lf", function()
         vim.lsp.buf.format({ async = true })
-    end, opts("Format buffer"))
+    end, opts("format buffer"))
+    map("n", "<leader>lt", vim.lsp.buf.type_definition, opts("type definition"))
+    map("n", "<leader>ls", function() vim.lsp.buf.signature_help({ border = "rounded" }) end, opts("signature help"))
+    map("n", "<leader>ld", vim.diagnostic.setloclist, opts("diagnostics list"))
+    map("n", "<leader>lwa", vim.lsp.buf.add_workspace_folder, opts("add workspace folder"))
+    map("n", "<leader>lwr", vim.lsp.buf.remove_workspace_folder, opts("remove workspace folder"))
+    map("n", "<leader>lwl", function()
+        print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+    end, opts("list workspace folders"))
 end
 
 -- disable semanticTokens
