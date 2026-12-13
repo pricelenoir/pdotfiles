@@ -1,6 +1,6 @@
 [tools]
 # Editor
-neovim = "0.12.5"
+neovim = "0.13.0"
 tree-sitter = "latest"
 
 # CLI tools
