@@ -12,9 +12,23 @@
         "type": "separator"
       },
       {
-        "id": "0ba36df9-e363-49bb-8924-981333214843",
-        "type": "context-bar",
-        "color": ""
+        "id": "ctx-len",
+        "type": "context-length",
+        "color": "",
+        "merge": "no-padding"
+      },
+      {
+        "id": "ctx-slash",
+        "type": "custom-text",
+        "customText": "/",
+        "color": "",
+        "merge": "no-padding"
+      },
+      {
+        "id": "ctx-win",
+        "type": "context-window",
+        "color": "",
+        "rawValue": true
       },
       {
         "id": "ed1162bc-4702-424c-b4d7-31f19200c7db",
@@ -38,7 +52,7 @@
     [],
     []
   ],
-  "flexMode": "full-minus-40",
+  "flexMode": "full",
   "compactThreshold": 60,
   "colorLevel": 2,
   "defaultPadding": " ",
