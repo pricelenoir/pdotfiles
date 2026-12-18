@@ -114,6 +114,9 @@ return {
             dashboard.section.buttons.opts.hl = "AlphaButtons"
             dashboard.section.footer.opts.hl = "AlphaFooter"
 
+            -- Animate the header
+            require("config.configs.logo")
+
             alpha.setup(dashboard.opts)
 
             -- Disable folding on alpha buffer
