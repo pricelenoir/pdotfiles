@@ -56,7 +56,7 @@ git clone https://github.com/pricelenoir/pdotfiles.git ~/pdotfiles
 
 - `mise/.config/mise/config.toml`: cross-platform dev tools, with exact versions in `mise.lock`
 - `Brewfile`: macOS packages and apps
-- `install.sh`: Linux packages
+- `install.sh`: Linux packages, and the [Handy](https://github.com/cjpais/Handy) dictation hotkey on macOS (right Option)
 
 ## Updating
 

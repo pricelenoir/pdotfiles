@@ -33,5 +33,8 @@ brew "lima-additional-guestagents"
 # Cloud
 cask "gcloud-cli"
 
+# Voice dictation
+cask "handy"
+
 # Fonts
 cask "font-jetbrains-mono-nerd-font"

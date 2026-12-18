@@ -10,6 +10,26 @@ Darwin)
     fi
     eval "$(/opt/homebrew/bin/brew shellenv)"
     brew bundle --file=Brewfile
+    # Handy rewrites this file and can keep API keys in it, so seed it once instead of stowing it
+    handy="$HOME/Library/Application Support/com.pais.handy/settings_store.json"
+    if [ ! -e "$handy" ]; then
+        mkdir -p "$(dirname "$handy")"
+        cat >"$handy" <<'JSON'
+{
+  "settings": {
+    "bindings": {
+      "transcribe": {
+        "id": "transcribe",
+        "name": "Transcribe",
+        "description": "Converts your speech into text.",
+        "default_binding": "option+space",
+        "current_binding": "option_right"
+      }
+    }
+  }
+}
+JSON
+    fi
     ;;
 Linux)
     pkgs="git git-lfs tmux zsh stow curl wget jq unzip ca-certificates file less man-db wl-clipboard xclip fontconfig"
