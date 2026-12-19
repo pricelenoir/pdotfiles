@@ -1,7 +1,9 @@
 local cmp = require("cmp")
 
 local options = {
-    completion = { completeopt = "menu,menuone" },
+    -- Nothing is selected until you move to it, so Enter stays a plain new line
+    completion = { completeopt = "menu,menuone,noselect" },
+    preselect = cmp.PreselectMode.None,
 
     mapping = {
         ["<C-p>"] = cmp.mapping.select_prev_item(),
@@ -18,10 +20,14 @@ local options = {
             end
         end, { "i" }),
 
-        ["<CR>"] = cmp.mapping.confirm({
-            behavior = cmp.ConfirmBehavior.Insert,
-            select = true,
-        }),
+        ["<CR>"] = cmp.mapping(function(fallback)
+            if cmp.get_active_entry() then
+                cmp.confirm({ behavior = cmp.ConfirmBehavior.Insert, select = false })
+            else
+                cmp.abort() -- stale suggestions make a later Tab replace the new line
+                fallback()
+            end
+        end),
 
         ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
@@ -60,7 +66,6 @@ local options = {
     sources = {
         { name = "nvim_lsp" },
         { name = "buffer" },
-        { name = "nvim_lua" },
         { name = "path" },
     },
 }

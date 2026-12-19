@@ -20,7 +20,7 @@ local X0, Y0 = 7, 7 -- room around the logo for flames, snow and rain
 local W, H = LW + X0 * 2, Y0 + LH + 4
 
 -- Too small for the animation: keep the static header
-if vim.o.columns < W or vim.o.lines < H + 17 then return end
+if vim.o.columns < W or vim.o.lines < H + 25 then return end
 
 local cells = {}
 for y = 0, LH - 1 do for x = 0, LW - 1 do

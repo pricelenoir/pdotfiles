@@ -91,9 +91,13 @@ return {
             -- Buttons
             dashboard.section.buttons.val = {
                 dashboard.button("SPC ff", "󰱼 > Find File", "<cmd>Telescope find_files<CR>"),
+                dashboard.button("SPC fa", "󰱼 > Find All", "<cmd>Telescope find_files follow=true no_ignore=true hidden=true<CR>"),
+                dashboard.button("SPC fo", " > Recent Files", "<cmd>Telescope oldfiles<CR>"),
                 dashboard.button("SPC fw", " > Find Word", "<cmd>Telescope live_grep<CR>"),
+                dashboard.button("SPC gs", " > Git Status", "<cmd>Telescope git_status<CR>"),
                 dashboard.button("e", " > New File", "<cmd>ene<CR>"),
-                dashboard.button("CTRL N", " > Toggle file explorer", "<cmd>NvimTreeToggle<CR>"),
+                dashboard.button("SPC e", " > File Explorer", "<cmd>NvimTreeFocus<CR>"),
+                dashboard.button("SPC ?", " > All Keymaps", "<cmd>WhichKey<CR>"),
                 dashboard.button("q", " > Quit NVIM", "<cmd>qa<CR>"),
             }
 
@@ -198,6 +202,13 @@ return {
         end
     },
 
+    -- Treesitter-context: keep the current function or class pinned at the top
+    {
+        "nvim-treesitter/nvim-treesitter-context",
+        event = "BufReadPost",
+        opts = { max_lines = 3 },
+    },
+
     -- Mason: package manager for LSP servers, linters, formatters
     {
         'williamboman/mason.nvim',
@@ -273,7 +284,7 @@ return {
         "lewis6991/gitsigns.nvim",
         event = "BufReadPost",
         config = function()
-            require("config.configs.gitsigns")
+            require("gitsigns").setup(require("config.configs.gitsigns"))
         end
     },
 
@@ -303,7 +314,6 @@ return {
             "hrsh7th/cmp-nvim-lsp",
             "hrsh7th/cmp-buffer",
             "hrsh7th/cmp-path",
-            "hrsh7th/cmp-nvim-lua",
         },
         config = function()
             require("cmp").setup(require("config.configs.cmp"))

@@ -32,6 +32,9 @@ o.undofile = true
 o.ignorecase = true
 o.smartcase = true
 
+-- Keep lines visible above and below the cursor
+o.scrolloff = 8
+
 -- Splits open in intuitive directions
 o.splitbelow = true
 o.splitright = true
@@ -44,6 +47,21 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = "*",
     callback = function()
         vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+    end,
+})
+
+-- Briefly highlight copied text
+vim.api.nvim_create_autocmd("TextYankPost", {
+    callback = function() vim.hl.on_yank() end,
+})
+
+-- Reopen files at the last cursor position
+vim.api.nvim_create_autocmd("BufReadPost", {
+    callback = function(args)
+        local line = vim.api.nvim_buf_get_mark(args.buf, '"')[1]
+        if line > 0 and line <= vim.api.nvim_buf_line_count(args.buf) and vim.bo[args.buf].filetype ~= "gitcommit" then
+            vim.cmd.normal({ 'g`"', bang = true })
+        end
     end,
 })
 

@@ -2,7 +2,7 @@ local M = {}
 local map = vim.keymap.set
 
 -- export on_attach & capabilities
-M.on_attach = function(_, bufnr)
+M.on_attach = function(client, bufnr)
     local function opts(desc)
         return { buffer = bufnr, desc = desc }
     end
@@ -26,6 +26,10 @@ M.on_attach = function(_, bufnr)
     map("n", "<leader>lwl", function()
         print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
     end, opts("list workspace folders"))
+
+    if client.name == "clangd" then
+        map("n", "<leader>lh", "<cmd>LspClangdSwitchSourceHeader<CR>", opts("switch source/header"))
+    end
 end
 
 -- disable semanticTokens
@@ -90,9 +94,19 @@ M.defaults = function()
         },
     })
 
+    -- Pausing on a line shows its full messages, unless a popup such as hover is already open
+    vim.api.nvim_create_autocmd("CursorHold", {
+        callback = function()
+            for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                if vim.api.nvim_win_get_config(win).focusable and vim.api.nvim_win_get_config(win).relative ~= "" then return end
+            end
+            vim.diagnostic.open_float({ scope = "line", focus = false })
+        end,
+    })
+
     vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
-            M.on_attach(_, args.buf)
+            M.on_attach(vim.lsp.get_client_by_id(args.data.client_id), args.buf)
         end,
     })
 
@@ -116,6 +130,16 @@ M.defaults = function()
     vim.lsp.config("*", { capabilities = M.capabilities, on_init = M.on_init })
     vim.lsp.config("lua_ls", { settings = lua_lsp_settings })
     vim.lsp.enable("lua_ls")
+
+    -- Ruff already reports unused code, so ask pyright for deprecation tags only.
+    -- Its disableTaggedHints setting has no effect with nvim's pull diagnostics.
+    vim.lsp.config("pyright", {
+        capabilities = {
+            textDocument = {
+                publishDiagnostics = { tagSupport = { valueSet = { vim.lsp.protocol.DiagnosticTag.Deprecated } } },
+            },
+        },
+    })
 end
 
 return M

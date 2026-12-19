@@ -47,6 +47,8 @@ map("n", "<leader>fa", "<cmd>Telescope find_files follow=true no_ignore=true hid
 map("n", "<leader>fw", "<cmd>Telescope live_grep<CR>", { desc = "word (live grep)" })
 map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "buffers" })
 map("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", { desc = "recent files" })
+map("n", "<leader>fr", "<cmd>Telescope resume<CR>", { desc = "reopen last search" })
+map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "symbols in this file" })
 map("n", "<leader>fz", "<cmd>Telescope current_buffer_fuzzy_find<CR>", { desc = "in current buffer" })
 map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "help pages" })
 map("n", "<leader>fm", "<cmd>Telescope marks<CR>", { desc = "marks" })
@@ -54,6 +56,18 @@ map("n", "<leader>fm", "<cmd>Telescope marks<CR>", { desc = "marks" })
 -- <leader>g: git
 map("n", "<leader>gc", "<cmd>Telescope git_commits<CR>", { desc = "commits" })
 map("n", "<leader>gs", "<cmd>Telescope git_status<CR>", { desc = "status" })
+map("n", "<leader>gg", function()
+    vim.cmd.tabnew()
+    local buf = vim.api.nvim_get_current_buf()
+    vim.fn.jobstart({ "lazygit" }, {
+        term = true,
+        on_exit = function()
+            vim.cmd.bdelete({ buf, bang = true })
+            vim.cmd.checktime() -- reload files lazygit changed
+        end,
+    })
+    vim.cmd.startinsert()
+end, { desc = "lazygit" })
 
 -- Terminal
 map("t", "<C-x>", "<C-\\><C-N>", { desc = "terminal escape terminal mode" })
