@@ -36,5 +36,8 @@ cask "gcloud-cli"
 # Voice dictation
 cask "handy"
 
+# Screen recording
+cask "bettercapture"
+
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
